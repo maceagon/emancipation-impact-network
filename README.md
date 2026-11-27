@@ -18,12 +18,17 @@ python3 -m http.server 8000
 
 and open http://localhost:8000.
 
-## Still needed
+## Logo and favicon
 
-1. **Logo** — save it as `img/web-banner.png` (the file called `Web_Banner_2.png`).
-   It appears top-left in the nav. Until then a text wordmark shows instead.
-2. **Favicon** — save a square PNG (ideally 512×512) as `img/icon.png`. Every
-   page already points to it; until it exists, browser tabs show a generic icon.
+- **Nav logo** — `img/web-banner.png`, a tight crop of `Web Banner 2.png` (its
+  green is exactly the nav's `#03854C`, so the edges are invisible). Shown 56px tall.
+- **Favicons** — the white EIN mark (`Logo_Half_White.png`) on brand green:
+  `img/icon-32.png` (browser tabs), `img/apple-touch-icon.png` (180px, iPhone
+  home screen) and `img/icon.png` (512px).
+
+The source files live in `~/Downloads/Graphics/`. Note the transparent
+`Logo_Full_White` uses an older tagline ("Empower. Unite. Liberate."); the
+banners and site footer use "Decentralizing power. Centering people."
 
 ## Files
 
@@ -64,8 +69,8 @@ an existing page and update the title, description and URL.
 
 ## After editing CSS or JS
 
-Pages load `css/styles.css?v=2` and `js/components.js?v=2`. When you change
-either file, bump the number (`v=3`, …) in every HTML file so visitors' browsers
+Pages load `css/styles.css?v=4` and `js/components.js?v=4`. When you change
+either file, bump the number (`v=5`, …) in every HTML file so visitors' browsers
 fetch the new version instead of a cached one.
 
 ## Adding a new page

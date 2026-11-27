@@ -64,11 +64,12 @@ img {
   align-items: center;
   height: 100%;
   position: relative;
+  flex-shrink: 0;
 }
 
 /* Logo image sits on the green bar. Hidden until the file exists. */
 .nav__brand-img {
-  height: 46px;
+  height: 56px;
   width: auto;
   position: relative;
   z-index: 1;
@@ -96,6 +97,7 @@ img {
   font-size: 18px;
   letter-spacing: 0.01em;
   color: var(--white);
+  white-space: nowrap;
   padding: 6px 2px;
   border-bottom: 2px solid transparent;
   transition: border-color 0.2s ease;
@@ -115,6 +117,7 @@ img {
 .nav__support {
   font-family: var(--font-sans);
   font-weight: 600;
+  white-space: nowrap;
   font-size: 16px;
   letter-spacing: 0.01em;
   color: var(--green);
@@ -1824,4 +1827,101 @@ img {
   height: 100%;
   object-fit: cover;
   filter: none;
+}
+
+/* ===== MOBILE MENU (below 960px the nav collapses behind a button) ===== */
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.nav__toggle:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+
+.nav__toggle-bar {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav--open .nav__toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav--open .nav__toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav--open .nav__toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 960px) {
+  .nav {
+    padding: 0 24px;
+  }
+
+  .nav__toggle {
+    display: inline-flex;
+  }
+
+  .nav__links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 4px 24px 28px;
+    background: var(--green);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 16px 32px rgba(13, 59, 39, 0.25);
+    max-height: calc(100vh - var(--nav-height));
+    overflow-y: auto;
+  }
+
+  .nav--open .nav__links {
+    display: flex;
+  }
+
+  .nav__link {
+    font-size: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .nav__link:hover {
+    border-bottom-color: rgba(255, 255, 255, 0.4);
+  }
+
+  .nav__support {
+    align-self: flex-start;
+    margin: 24px 0 0;
+    padding: 12px 28px;
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__toggle-bar {
+    transition: none;
+  }
 }

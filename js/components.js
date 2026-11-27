@@ -32,7 +32,18 @@ function navHTML() {
         />
         <span class="nav__brand-fallback" style="display:none;">EMANCIPATION IMPACT NETWORK</span>
       </a>
-      <nav class="nav__links" aria-label="Primary">
+      <button
+        class="nav__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open menu"
+      >
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+      </button>
+      <nav class="nav__links" id="primary-nav" aria-label="Primary">
         ${links}
         <a class="nav__support" href="support.html">Support</a>
       </nav>
@@ -87,6 +98,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const footerSlot = document.querySelector("[data-footer]");
   if (footerSlot) footerSlot.outerHTML = footerHTML();
 
+  setUpMobileMenu();
+
   const learnBtn = document.querySelector("[data-scroll-to]");
   if (learnBtn) {
     learnBtn.addEventListener("click", () => {
@@ -95,3 +108,41 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+/* Mobile menu: below the CSS breakpoint the links collapse behind a button.
+   It closes on a link tap, Escape, a tap outside, or widening the window. */
+function setUpMobileMenu() {
+  const nav = document.querySelector(".nav");
+  const toggle = document.querySelector(".nav__toggle");
+  const links = document.getElementById("primary-nav");
+  if (!nav || !toggle || !links) return;
+
+  const setOpen = (open) => {
+    nav.classList.toggle("nav--open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+
+  toggle.addEventListener("click", () => {
+    setOpen(!nav.classList.contains("nav--open"));
+  });
+
+  links.addEventListener("click", (e) => {
+    if (e.target.closest("a")) setOpen(false);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("nav--open")) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (nav.classList.contains("nav--open") && !nav.contains(e.target)) setOpen(false);
+  });
+
+  window.matchMedia("(min-width: 961px)").addEventListener("change", (e) => {
+    if (e.matches) setOpen(false);
+  });
+}
