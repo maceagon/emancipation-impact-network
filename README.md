@@ -69,8 +69,8 @@ an existing page and update the title, description and URL.
 
 ## After editing CSS or JS
 
-Pages load `css/styles.css?v=4` and `js/components.js?v=4`. When you change
-either file, bump the number (`v=5`, …) in every HTML file so visitors' browsers
+Pages load `css/styles.css?v=5` and `js/components.js?v=5`. When you change
+either file, bump the number (`v=6`, …) in every HTML file so visitors' browsers
 fetch the new version instead of a cached one.
 
 ## Adding a new page

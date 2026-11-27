@@ -114,22 +114,25 @@ img {
 }
 
 
+/* Main call to action: white pill so it stands out from the green bar */
 .nav__support {
   font-family: var(--font-sans);
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
   font-size: 16px;
   letter-spacing: 0.01em;
   color: var(--green);
-  background: var(--green-light);
-  padding: 9px 22px;
+  background: var(--white);
+  padding: 11px 26px;
   border-radius: 999px;
   margin-left: 8px;
-  transition: background 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08);
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
 }
 
 .nav__support:hover {
-  background: #8fccb1;
+  background: var(--cream);
+  box-shadow: 0 6px 14px rgba(13, 59, 39, 0.28);
   transform: translateY(-1px);
 }
 
@@ -1913,10 +1916,11 @@ img {
   }
 
   .nav__support {
-    align-self: flex-start;
+    align-self: stretch;
+    text-align: center;
     margin: 24px 0 0;
-    padding: 12px 28px;
-    font-size: 17px;
+    padding: 15px 28px;
+    font-size: 18px;
   }
 }
 
