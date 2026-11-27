@@ -2,39 +2,76 @@
 
 Plain HTML / CSS / JS. No build step, no Node, no install.
 
-## Open it
+- **Live preview:** https://maceagon.github.io/emancipation-impact-network/
+- **Final address (once DNS is connected):** https://emancipationimpact.network/
 
-Right-click `index.html` in VS Code → **Open with Live Server**.
-That's it.
+Every push to `main` redeploys the site on GitHub Pages within a minute or two.
 
-## Two things you need to add
+## Run it locally
 
-1. **Logo** — drop `Web_Banner_2.png` into the `img/` folder and rename it to
-   `img/web-banner.png`. It appears in the nav (top-left). Until then a text
-   wordmark shows as a fallback.
+Either right-click `index.html` in VS Code → **Open with Live Server**, or from
+this folder run:
 
-2. **Cover image** (optional) — the hero shows a green "COVER IMAGE PLACEHOLDER"
-   field. To use a real photo: put it at `img/hero.jpg`, then in `css/styles.css`
-   find `.hero__media` and swap the `background:` line for:
-   `background: url("../img/hero.jpg") center/cover no-repeat;`
+```bash
+python3 -m http.server 8000
+```
+
+and open http://localhost:8000.
+
+## Still needed
+
+1. **Logo** — save it as `img/web-banner.png` (the file called `Web_Banner_2.png`).
+   It appears top-left in the nav. Until then a text wordmark shows instead.
+2. **Favicon** — save a square PNG (ideally 512×512) as `img/icon.png`. Every
+   page already points to it; until it exists, browser tabs show a generic icon.
 
 ## Files
 
 ```
-index.html        homepage: hero + Mission section
-manifesto.html    scaffolded — paste verbatim manifesto text here
-about.html        placeholder
-peer-pal.html     placeholder (will later link to the Typeform)
-contact.html      placeholder
-css/styles.css    ALL styling — palette, type, layout, responsive
-js/components.js  shared nav + footer — EDIT ONCE, updates every page
-img/              your logo + optional hero image go here
+index.html          homepage: hero, Our Work, Mission
+about.html          about, why we exist, contributors
+manifesto.html      the full manifesto
+peer-pal.html       penpal program + Typeform sign-up link
+resources.html      books, films and podcasts
+support.html        donation page (PayPal)
+contact.html        email + WhatsApp community
+css/styles.css      ALL styling — palette, type, layout, responsive
+js/components.js    shared nav + footer — edit once, updates every page
+img/                page illustrations and headshots
+img/resources/      cover / poster / artwork for each resource card
+img/share/          1200×630 images used for link previews
 ```
+
+## Images
+
+- **Page illustrations** (`img/homepage.webp`, `about-page.jpg`, `manifesto.jpg`,
+  `night-on-the-yard.jpg`, `peer-pal.jpg`, `who-does-this-serve.jpg`) are
+  1376×768. To swap one, replace the file with the same name and size.
+- **Resource images** are small JPEGs (about 20 KB each), stored here rather than
+  loaded from other sites so the page stays fast. For a new resource, add an
+  image to `img/resources/` around 520px tall (or 960px wide for a video still)
+  and copy an existing card in `resources.html`. Add `resource-card__media--wide`
+  to the card's media `div` for 16:9 video stills so they fill the frame.
+- **Headshots** display as 160px circles; around 480px is plenty.
+
+## Link previews
+
+Each page has Open Graph tags in its `<head>`, so links shared on iMessage,
+WhatsApp, Facebook, etc. show a title, description and image. They use the
+final `https://emancipationimpact.network/` address, so previews start working
+fully once the domain is connected. If you add a page, copy the tag block from
+an existing page and update the title, description and URL.
+
+## After editing CSS or JS
+
+Pages load `css/styles.css?v=2` and `js/components.js?v=2`. When you change
+either file, bump the number (`v=3`, …) in every HTML file so visitors' browsers
+fetch the new version instead of a cached one.
 
 ## Adding a new page
 
-Copy `about.html`, rename it, change the title and content. The nav and footer
-come in automatically via `js/components.js`.
+Copy `about.html`, rename it, change the title, description, preview tags and
+content. The nav and footer come in automatically via `js/components.js`.
 
 To add it to the nav, open `js/components.js` and add one line to `NAV_LINKS`:
 
@@ -44,19 +81,28 @@ To add it to the nav, open `js/components.js` and add one line to `NAV_LINKS`:
 
 That updates the nav AND footer on every page at once.
 
+## Connecting the custom domain
+
+The domain is registered at GoDaddy. It currently forwards to the old Webflow
+site, and email runs through Microsoft 365.
+
+1. **GitHub** — repo **Settings → Pages → Custom domain**: enter
+   `emancipationimpact.network` and save.
+2. **GoDaddy** (Domain → DNS):
+   - Turn off any **Forwarding** on the domain.
+   - Delete the existing `@` **A** records (`15.197.225.128`, `3.33.251.168`).
+   - Add four `@` **A** records: `185.199.108.153`, `185.199.109.153`,
+     `185.199.110.153`, `185.199.111.153`.
+   - Point the `www` **CNAME** to `maceagon.github.io`.
+   - **Leave the MX and TXT records alone** — they keep email working.
+3. **Wait** for DNS (usually under an hour, up to a day), then tick
+   **Enforce HTTPS** in **Settings → Pages**.
+4. **Recommended:** in your GitHub *account* settings → **Pages**, verify the
+   domain so no one else can claim it.
+
+Once it's live, the Webflow plan can be cancelled.
+
 ## Palette
 
-Green `#03854C` · Light green `#73BB9C` · White `#FFFFFF`
+Green `#03854C` · Light green `#73BB9C` · Cream `#FCF7F0` · White `#FFFFFF`
 Fonts: Merriweather (serif headlines) + Inter (sans body), loaded from Google Fonts.
-
-## Note on Live Server
-
-The nav/footer injection uses `fetch`-free plain JS, but it does need to be served
-over http — which is exactly what Live Server does. Opening the file directly via
-`file://` also works here, but Live Server is smoother (auto-refresh on save).
-
-## Later: moving to Next.js
-
-When you outgrow this (10+ pages, dynamic content, contributors), the Next.js
-version of this same design is a straight port — same CSS, same markup. Nothing
-here is wasted.
